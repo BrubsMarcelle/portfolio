@@ -1,0 +1,86 @@
+<div class="portfolio-container">
+  <div
+    class="astronaut-overlay"
+    [style.backgroundImage]="'url(' + spaceBgUrl + ')'"
+  ></div>
+
+  <section class="hero-section">
+    <div class="avatar-container">
+      <div class="avatar-glow"></div>
+      <img [src]="avatarUrl" alt="Avatar" class="avatar-image" />
+    </div>
+    <h1 class="hero-title">
+      Universo do <span class="gradient-text">Frontend!</span>
+    </h1>
+    <p class="hero-subtitle">
+      Sou desenvolvedora full-stack, com foco no frontend, com experiência de
+      mais de 4 anos na área. Formada em ciência da computação em nov/2025,
+      início da pós-graduação em jan/2026 em desenvolvimento full stack pela
+      faculdade descomplica.
+    </p>
+    <div class="hero-actions">
+      <button class="btn btn-primary" (click)="openContactModal()">
+        Contato
+      </button>
+      <button class="btn btn-outline" (click)="downloadCV()">
+        Download CV
+      </button>
+    </div>
+    <div class="scroll-indicator">
+      <span class="material-symbols-outlined">keyboard_arrow_down</span>
+    </div>
+  </section>
+  <section class="section">
+    <h2 class="section-title"><span class="title-line"></span>Tecnologias</h2>
+    <div class="tech-grid">
+      <div class="tech-card" *ngFor="let tech of technologies">
+        <span class="tech-icon">{{ tech.name }}</span>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <h2 class="section-title"><span class="title-line"></span>Projetos</h2>
+    <div class="projects-grid">
+      <div class="project-card" *ngFor="let project of projects">
+        <div class="project-tags">
+          <span class="tag" *ngFor="let tag of project.tags">{{ tag }}</span>
+        </div>
+        <h3 class="project-title">{{ project.title }}</h3>
+        <p class="project-desc">{{ project.description }}</p>
+        <a href="/login" class="project-link"
+          >Ver Projeto
+          <span class="material-symbols-outlined">arrow_right_alt</span>
+        </a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <h2 class="section-title">
+      <span class="title-line"></span>Experiência Profissional e Acadêmica
+    </h2>
+    <div class="timeline">
+      <div
+        class="timeline-item"
+        *ngFor="let exp of experiences; let i = index"
+        [class.left]="i % 2 !== 0"
+        [class.right]="i % 2 === 0"
+      >
+        <div class="timeline-dot">
+          <span *ngIf="exp.type === 'work'" class="material-symbols-outlined"
+            >work</span
+          >
+          <span *ngIf="exp.type === 'edu'" class="material-symbols-outlined"
+            >school</span
+          >
+        </div>
+        <div class="timeline-content">
+          <span class="timeline-date">{{ exp.date }}</span>
+          <h3 class="timeline-title">{{ exp.title }}</h3>
+          <p class="timeline-company">{{ exp.company }}</p>
+          <p class="timeline-desc">{{ exp.description }}</p>
+        </div>
+      </div>
+      <div class="timeline-line"></div>
+    </div>
+  </section>
+</div>
